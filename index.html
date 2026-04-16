@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Calculator App</title>
+    <link rel="stylesheet" href="./styles/main.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="topbar-brand">Finance Workspace</div>
+      <nav class="topbar-nav" aria-label="Workspace sections">
+        <button type="button" class="topbar-btn" data-open-card="calculator-card">Calculator</button>
+        <button type="button" class="topbar-btn" data-open-card="history-card">History</button>
+        <button type="button" class="topbar-btn" data-open-card="budget-card">Budget</button>
+        <button type="button" class="topbar-btn" data-open-card="business-card">Business</button>
+        <button type="button" class="topbar-btn topbar-btn-muted" data-open-card="landing">Home</button>
+        <a class="topbar-btn topbar-btn-muted topbar-link-btn" href="./website/index.html">Website</a>
+        <button type="button" class="topbar-btn topbar-btn-muted" id="backup-json-btn">Backup JSON</button>
+        <button type="button" class="topbar-btn topbar-btn-muted" id="restore-json-btn">Restore JSON</button>
+      </nav>
+    </header>
+
+    <main class="app">
+      <section class="workspace-launcher" aria-label="Workspace launcher">
+        <h1>Modern Finance Dashboard</h1>
+        <p class="hint">Use the top bar to open any workspace card in full-screen mode.</p>
+      </section>
+
+      <section id="calculator-card" class="workspace-card calculator" aria-label="Calculator">
+        <div class="panel-head">
+          <h1>Calculator</h1>
+          <div class="card-actions">
+            <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Toggle theme">
+              Toggle Theme
+            </button>
+            <button class="close-card-btn" type="button" aria-label="Close card">Back</button>
+          </div>
+        </div>
+        <div class="display-wrap">
+          <p id="status" class="status" aria-live="polite"></p>
+          <output id="display" class="display" aria-live="polite">0</output>
+        </div>
+        <div class="memory-keys">
+          <button data-action="memory-clear" class="key key-fn">MC</button>
+          <button data-action="memory-recall" class="key key-fn">MR</button>
+          <button data-action="memory-add" class="key key-fn">M+</button>
+          <button data-action="memory-subtract" class="key key-fn">M-</button>
+        </div>
+        <div class="keys">
+          <button data-action="clear" class="key key-fn">AC</button>
+          <button data-action="delete" class="key key-fn">DEL</button>
+          <button data-action="operator" data-value="/" class="key key-op">/</button>
+          <button data-action="operator" data-value="*" class="key key-op">*</button>
+
+          <button data-action="digit" data-value="7" class="key">7</button>
+          <button data-action="digit" data-value="8" class="key">8</button>
+          <button data-action="digit" data-value="9" class="key">9</button>
+          <button data-action="operator" data-value="-" class="key key-op">-</button>
+
+          <button data-action="digit" data-value="4" class="key">4</button>
+          <button data-action="digit" data-value="5" class="key">5</button>
+          <button data-action="digit" data-value="6" class="key">6</button>
+          <button data-action="operator" data-value="+" class="key key-op">+</button>
+
+          <button data-action="digit" data-value="1" class="key">1</button>
+          <button data-action="digit" data-value="2" class="key">2</button>
+          <button data-action="digit" data-value="3" class="key">3</button>
+          <button data-action="equals" class="key key-eq">=</button>
+
+          <button data-action="digit" data-value="0" class="key key-zero">0</button>
+          <button data-action="decimal" class="key">.</button>
+        </div>
+      </section>
+
+      <section id="history-card" class="workspace-card history-panel" aria-label="Calculation history">
+        <div class="panel-head">
+          <h2>History</h2>
+          <button class="close-card-btn" type="button" aria-label="Close card">Back</button>
+        </div>
+        <p class="hint">Use result by clicking a history item.</p>
+        <ul id="history" class="history-list"></ul>
+      </section>
+
+      <section id="budget-card" class="workspace-card budget-panel" aria-label="Budget manager">
+        <div class="panel-head">
+          <h2>Budget Manager</h2>
+          <button class="close-card-btn" type="button" aria-label="Close card">Back</button>
+        </div>
+        <form id="budget-form" class="form-grid">
+          <label>
+            Category
+            <input id="budget-category" required />
+          </label>
+          <label>
+            Monthly Budget
+            <input id="budget-amount" type="number" min="0.01" step="0.01" required />
+          </label>
+          <button type="submit">Save Budget</button>
+        </form>
+
+        <form id="expense-form" class="form-grid">
+          <label>
+            Category
+            <input id="expense-category" required />
+          </label>
+          <label>
+            Amount
+            <input id="expense-amount" type="number" min="0.01" step="0.01" required />
+          </label>
+          <label>
+            Date
+            <input id="expense-date" type="date" required />
+          </label>
+          <button id="copy-calc-value" type="button">Use Calculator Value</button>
+          <button type="submit">Add Expense</button>
+        </form>
+
+        <div class="month-controls">
+          <label>
+            Month
+            <input id="month-input" type="month" />
+          </label>
+          <label>
+            Import mode
+            <select id="budget-import-mode">
+              <option value="merge">Merge</option>
+              <option value="replace">Replace</option>
+            </select>
+          </label>
+          <input id="budget-import-file" type="file" accept=".csv,.xlsx,.docx,text/csv" />
+          <button id="import-budget-csv" type="button">Import File</button>
+          <button id="download-budget-template" type="button">Sample CSV</button>
+          <button id="refresh-budget-view" type="button">Refresh</button>
+          <button id="export-budget-csv" type="button">Export CSV</button>
+        </div>
+
+        <p id="budget-status" class="hint" aria-live="polite"></p>
+        <h3>Summary</h3>
+        <ul id="summary-list" class="history-list"></ul>
+        <h3>Expenses</h3>
+        <ul id="expense-list" class="history-list"></ul>
+      </section>
+
+      <section id="business-card" class="workspace-card business-panel" aria-label="Business manager">
+        <div class="panel-head">
+          <h2>Business Manager</h2>
+          <button class="close-card-btn" type="button" aria-label="Close card">Back</button>
+        </div>
+        <form id="client-form" class="form-grid">
+          <label>
+            Client Name
+            <input id="client-name" required />
+          </label>
+          <label>
+            Contact Email
+            <input id="client-email" type="email" />
+          </label>
+          <button type="submit">Add Client</button>
+        </form>
+
+        <form id="income-form" class="form-grid">
+          <label>
+            Client
+            <select id="income-client"></select>
+          </label>
+          <label>
+            Description
+            <input id="income-description" required />
+          </label>
+          <label>
+            Amount
+            <input id="income-amount" type="number" min="0.01" step="0.01" required />
+          </label>
+          <label>
+            Date
+            <input id="income-date" type="date" required />
+          </label>
+          <button type="submit">Add Income</button>
+        </form>
+
+        <div class="month-controls">
+          <label>
+            Month
+            <input id="business-month-input" type="month" />
+          </label>
+          <label>
+            Import mode
+            <select id="business-import-mode">
+              <option value="merge">Merge</option>
+              <option value="replace">Replace</option>
+            </select>
+          </label>
+          <input id="business-import-file" type="file" accept=".csv,.xlsx,.docx,text/csv" />
+          <button id="import-business-csv" type="button">Import File</button>
+          <button id="download-business-template" type="button">Sample CSV</button>
+          <button id="refresh-business-view" type="button">Refresh</button>
+          <button id="export-business-csv" type="button">Export CSV</button>
+        </div>
+
+        <p id="business-status" class="hint" aria-live="polite"></p>
+        <h3>Business Summary</h3>
+        <ul id="business-summary-list" class="history-list"></ul>
+        <h3>Income Records</h3>
+        <ul id="income-list" class="history-list"></ul>
+      </section>
+    </main>
+    <div id="global-status-toast" class="status-toast" aria-live="polite"></div>
+    <input id="restore-json-file" type="file" accept="application/json,.json" hidden />
+
+    <script src="https://cdn.jsdelivr.net/npm/exceljs@4.4.0/dist/exceljs.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/mammoth@1.8.0/mammoth.browser.min.js"></script>
+    <script type="module" src="./src/main.js"></script>
+  </body>
+</html>
